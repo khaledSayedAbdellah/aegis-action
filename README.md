@@ -101,12 +101,12 @@ Code scanning paths and annotations are made relative to the repository.
 | Input | Default | Description |
 |---|---|---|
 | `path` | `.` | Project folder to audit. |
-| `version` | the matching release | aegis version from pub.dev, e.g. `2.1.0`. By default, each action release installs the aegis release it was published with, so `@v2` moves to each new aegis 2.x release. Pin `@vX.Y.Z` or `version` to stay on one. |
+| `version` | the matching release | aegis version from pub.dev, e.g. `2.2.0`. By default, each action release installs the aegis release it was published with, so `@v2` moves to each new aegis 2.x release. Pin `@vX.Y.Z` or `version` to stay on one. |
 | `profile` | from `aegis.yaml` | MAS profile: `l1`, `l2`, `l1+r`, `l2+r`, or a preset (`standard`, `sensitive`, `game`, `banking`, `fintech`, `payments`, `government`). |
 | `apk` | | Release APK or AAB to audit. |
 | `ipa` | | Release IPA to audit. |
-| `fail-on` | from `aegis.yaml` | Fail on a new finding at or above `critical`, `high`, `medium` or `low`. |
-| `min-score` | from `aegis.yaml` | Fail when the score is below this value. |
+| `fail-on` | from `aegis.yaml` | Fail on a new finding at or above `critical`, `high`, `medium`, `low` or `info`. `none` turns off `fail_on` of `aegis.yaml`. |
+| `min-score` | from `aegis.yaml` | Fail when the score is below this value, 0 to 100. `none` turns off `min_score` of `aegis.yaml`. |
 | `baseline` | `aegis-baseline.json` | Baseline file of accepted findings. |
 | `changed-only` | `false` | On pull requests, list and fail on only the findings on lines the pull request changed. The score still covers the whole project. Use `fetch-depth: 0` in `actions/checkout`. |
 | `strict` | `false` | Fail when an applicable check could not complete. |
